@@ -322,3 +322,162 @@ Which parts of this implementation are Python features, and which come from fram
 </li>
 </ol>
 <p dir="auto" data-start="16031" data-end="16231" data-is-last-node="" data-is-only-node="">You do not need to answer all ten immediately. Start by explaining the <code data-start="16102" data-end="16115">POST /sites</code> request flow in your own words. That will show us which concepts are clear and which ones need another explanation.</p>
+
+***
+<div class="qMYqUG_convSearchResultHighlightRoot"><div class="" data-turn-id-container="request-6a9e918e-9f34-83ea-8d2e-c0d94d59a0e0-314" data-is-intersecting="true"><section class="text-token-text-primary w-full focus:outline-none has-data-writing-block:pointer-events-none [&amp;:has([data-writing-block])&gt;*]:pointer-events-auto R6Vx5W_threadScrollVars scroll-mb-[calc(var(--scroll-root-safe-area-inset-bottom,0px)+var(--thread-response-height))] scroll-mt-[calc(var(--header-height)+min(200px,max(70px,20svh)))]" dir="auto" data-turn-id="request-6a9e918e-9f34-83ea-8d2e-c0d94d59a0e0-314" data-turn-id-container="request-6a9e918e-9f34-83ea-8d2e-c0d94d59a0e0-314" data-testid="conversation-turn-126" data-turn="assistant"><div class="text-base my-auto mx-auto pb-8 [--thread-content-margin:var(--thread-content-margin-xs,calc(var(--spacing)*4))] @w-sm/main:[--thread-content-margin:var(--thread-content-margin-sm,calc(var(--spacing)*6))] @w-lg/main:[--thread-content-margin:var(--thread-content-margin-lg,calc(var(--spacing)*16))] px-(--thread-content-margin)"><div data-conversation-screenshot-content="" class="[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1 group/turn-messages focus-visible:outline-hidden @[53.5rem]/main:[--thread-content-max-width:48rem] relative flex w-full min-w-0 flex-col agent-turn"><div class="flex max-w-full flex-col gap-4 grow"><div data-message-author-role="assistant" data-message-id="6903b27f-5b0e-5b2d-a16b-d99ec3f0c5c3" data-turn-start-message="true" dir="auto" tabindex="0" data-message-model-slug="gpt-5.6-sol-wm" class="min-h-8 text-message relative flex w-full flex-col items-end gap-2 text-start break-words whitespace-normal outline-none keyboard-focused:focus-ring [.text-message+&amp;]:mt-1"><div class="flex w-full flex-col gap-1 empty:hidden"><div class="LR5Y_W_content markdown prose dark:prose-invert wrap-break-word w-full light markdown-new-styling" data-qb-rot="040f50f6-381d-4d42-b28b-10c72a46de75" data-qb-rot-theme="green"><p dir="auto" data-start="0" data-end="118" class="PDq2pG_selectionAnchorContainer">You are understanding the architecture correctly, Zamathuli. What you have been pondering is an important distinction.<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
+<h2 data-section-id="1savwd1" dir="auto" data-start="120" data-end="186">The Technologies Are Related, but They Serve Different Purposes</h2>
+<h3 data-section-id="6ukqwl" dir="auto" data-start="188" data-end="197">Flask</h3>
+<p dir="auto" data-start="199" data-end="229">Flask provides the foundation:</p>
+<ul data-start="231" data-end="353">
+<li data-section-id="12nmyjw" data-start="231" data-end="260">
+creates the web application
+</li>
+<li data-section-id="1xqzw0a" data-start="261" data-end="285">
+receives HTTP requests
+</li>
+<li data-section-id="1loju78" data-start="286" data-end="328">
+maps URLs to Python functions or classes
+</li>
+<li data-section-id="wxof2x" data-start="329" data-end="353">
+returns HTTP responses
+</li>
+</ul>
+<p dir="auto" data-start="355" data-end="449">You can build a REST API with Flask alone, but you must handle more of the structure yourself.</p>
+<h3 data-section-id="153qnrr" dir="auto" data-start="451" data-end="468">Flask-RESTful</h3>
+<p dir="auto" data-start="470" data-end="569">Flask-RESTful adds an API-oriented structure to Flask. It introduces resources and classes such as:</p>
+<pre class="overflow-visible! px-0!" data-start="571" data-end="645"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="relative h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="pointer-events-none absolute inset-x-4 top-12 bottom-4"><div class="pointer-events-none sticky z-40 shrink-0 z-1!"><div class="sticky bg-token-border-light"></div></div></div><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class=""><div class="relative"><div class=""><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0"><code><span class="ͼg">class</span><span> </span><span class="ͼl">SiteResource</span><span>(</span><span class="ͼm">Resource</span><span>):
+    </span><span class="ͼg">def</span><span> </span><span class="ͼm">get</span><span>(</span><span class="ͼm">self</span><span>):
+        ...</span></code></pre></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></div></div></pre>
+<p dir="auto" data-start="647" data-end="775">It helps organize endpoints, but developers often still document the API separately and perform much of the validation manually.</p>
+<h3 data-section-id="gnspq1" dir="auto" data-start="777" data-end="794">Flask-Smorest</h3>
+<p dir="auto" data-start="796" data-end="844">Flask-Smorest connects several responsibilities:</p>
+<ul data-start="846" data-end="1021">
+<li data-section-id="1k8awgz" data-start="846" data-end="874">
+Flask routes and resources
+</li>
+<li data-section-id="1o71vb" data-start="875" data-end="917">
+Marshmallow validation and serialization
+</li>
+<li data-section-id="vih1vj" data-start="918" data-end="952">
+OpenAPI specification generation
+</li>
+<li data-section-id="d5fqz8" data-start="953" data-end="979">
+Swagger UI documentation
+</li>
+<li data-section-id="jr51zx" data-start="980" data-end="1021">
+documented request and response schemas
+</li>
+</ul>
+<p dir="auto" data-start="1023" data-end="1068">That is why our code uses decorators such as:</p>
+<pre class="overflow-visible! px-0!" data-start="1070" data-end="1147"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="relative h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="pointer-events-none absolute inset-x-4 top-12 bottom-4"><div class="pointer-events-none sticky z-40 shrink-0 z-1!"><div class="sticky bg-token-border-light"></div></div></div><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class=""><div class="relative"><div class=""><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0"><code><span class="ͼf">@</span><span class="ͼm">blp</span><span class="ͼg">.</span><span class="ͼm">arguments</span><span>(</span><span class="ͼm">SiteCreateSchema</span><span>)
+</span><span class="ͼf">@</span><span class="ͼm">blp</span><span class="ͼg">.</span><span class="ͼm">response</span><span>(</span><span class="ͼj">201</span><span>, </span><span class="ͼm">SiteSchema</span><span>)</span></code></pre></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></div></div></pre>
+<p dir="auto" data-start="1149" data-end="1298">The first decorator validates and deserializes the incoming request. The second serializes the returned object and documents the successful response.</p>
+<h3 data-section-id="1vnwcd3" dir="auto" data-start="1300" data-end="1315">Marshmallow</h3>
+<p dir="auto" data-start="1317" data-end="1355">Marshmallow defines the data contract:</p>
+<pre class="overflow-visible! px-0!" data-start="1357" data-end="1447"><div class="relative w-full mt-4 mb-1"><div class=""><div class="contents"><div class="border border-token-border-light border-radius-3xl corner-superellipse/1.1 rounded-3xl"><div class="relative h-full w-full border-radius-3xl bg-(--code-block-surface) corner-superellipse/1.1 overflow-clip rounded-3xl [--code-block-surface:var(--bg-elevated-secondary)] dark:[--code-block-surface:var(--composer-surface-primary)] lxnfua_clipPathFallback"><div class="pointer-events-none absolute inset-x-4 top-12 bottom-4"><div class="pointer-events-none sticky z-40 shrink-0 z-1!"><div class="sticky bg-token-border-light"></div></div></div><div class="relative"><div class="h-full min-h-0 min-w-0"><div class="h-full min-h-0 min-w-0"><div class=""><div class="relative"><div class=""><div class="relative z-0 flex max-w-full"><div id="code-block-viewer" dir="ltr" class="q9tKkq_viewer cm-editor z-10 light:cm-light dark:cm-light flex h-full w-full flex-col items-stretch ͼd ͼr"><div class="cm-scroller"><pre class="cm-content q9tKkq_readonly m-0"><code><span class="ͼg">class</span><span> </span><span class="ͼl">SiteCreateSchema</span><span>(</span><span class="ͼm">Schema</span><span>):
+    </span><span class="ͼm">site_code</span><span> </span><span class="ͼg">=</span><span> </span><span class="ͼm">fields</span><span class="ͼg">.</span><span>String(</span><span class="ͼm">required</span><span class="ͼg">=</span><span class="ͼj">True</span><span>)</span></code></pre></div></div></div></div></div></div></div></div><div class=""><div class=""></div></div></div></div></div></div></div></div></pre>
+<p dir="auto" data-start="1449" data-end="1483">It helps answer questions such as:</p>
+<ul data-start="1485" data-end="1656">
+<li data-section-id="124uvm" data-start="1485" data-end="1520">
+Which fields may the client send?
+</li>
+<li data-section-id="1bsvktg" data-start="1521" data-end="1549">
+Which fields are required?
+</li>
+<li data-section-id="1blulwy" data-start="1550" data-end="1575">
+Which values are valid?
+</li>
+<li data-section-id="1wos9lx" data-start="1576" data-end="1615">
+How should the response be formatted?
+</li>
+<li data-section-id="l0l3tk" data-start="1616" data-end="1656">
+Which fields are generated by the API?
+</li>
+</ul>
+<h3 data-section-id="1d6cko8" dir="auto" data-start="1658" data-end="1672">Swagger UI</h3>
+<p dir="auto" data-start="1674" data-end="1773">Swagger UI is the interactive presentation of the OpenAPI specification generated by Flask-Smorest.</p>
+<p dir="auto" data-start="1775" data-end="1797">It lets API consumers:</p>
+<ul data-start="1799" data-end="1934">
+<li data-section-id="jfbv76" data-start="1799" data-end="1829">
+discover available endpoints
+</li>
+<li data-section-id="3bfko5" data-start="1830" data-end="1868">
+inspect request and response schemas
+</li>
+<li data-section-id="1u9wky0" data-start="1869" data-end="1891">
+submit test requests
+</li>
+<li data-section-id="c6pd7z" data-start="1892" data-end="1934">
+examine status codes and response bodies
+</li>
+</ul>
+<p dir="auto" data-start="1936" data-end="2020">Swagger UI does not implement the endpoints. It presents and tests the API contract.</p>
+<h2 data-section-id="rjjdw6" dir="auto" data-start="2022" data-end="2066">How Your Course Progression Fits Together</h2>
+<p dir="auto" data-start="2068" data-end="2121">Your earlier course likely followed this progression:</p>
+<ol data-start="2123" data-end="2390">
+<li data-section-id="zr16no" data-start="2123" data-end="2165">
+Build endpoints and test them manually.
+</li>
+<li data-section-id="sjr0vr" data-start="2166" data-end="2207">
+Organize endpoints with Flask-RESTful.
+</li>
+<li data-section-id="1ley4zq" data-start="2208" data-end="2255">
+Add schemas and validation with Marshmallow.
+</li>
+<li data-section-id="1syyujo" data-start="2256" data-end="2342">
+Use Flask-Smorest to connect implementation, validation, and OpenAPI documentation.
+</li>
+<li data-section-id="1mmmp66" data-start="2343" data-end="2390">
+Add automated tests to verify the behaviour.
+</li>
+</ol>
+<p dir="auto" data-start="2392" data-end="2489">Our project builds on those lessons but applies them as one coherent, production-oriented system.</p>
+<h2 data-section-id="h7ii2c" dir="auto" data-start="2491" data-end="2522">Manual and Automated Testing</h2>
+<p dir="auto" data-start="2524" data-end="2584">You have now used three complementary forms of verification:</p>
+<div dir="auto" class="group TyagGW_tableContainer"><div tabindex="-1" class="TyagGW_tableWrapper flex flex-col-reverse w-fit">
+Method | Purpose
+-- | --
+Swagger UI | Explore and test the documented API manually
+curl | Send HTTP requests independently from the documentation interface
+pytest | Repeatedly verify expected behaviour through automated tests
+GitHub Actions | Run those tests in a clean Linux environment after every push
+
+</div></div>
+<p dir="auto" data-start="2918" data-end="3110">Manual testing helped you examine the real responses. Automated testing protects the application when the code changes. Continuous integration proves that the tests also pass outside your Mac.</p>
+<h2 data-section-id="qpq61v" dir="auto" data-start="3112" data-end="3155">Why You Are Starting to Feel Comfortable</h2>
+<p dir="auto" data-start="3157" data-end="3291">You are no longer seeing the project as disconnected files. You are beginning to recognize how one request travels through the system:</p>
+<ol data-start="3293" data-end="3733">
+<li data-section-id="1y99b9n" data-start="3293" data-end="3323">
+The client sends a request.
+</li>
+<li data-section-id="42qa4c" data-start="3324" data-end="3371">
+Flask routes it to the appropriate resource.
+</li>
+<li data-section-id="qnk2rt" data-start="3372" data-end="3428">
+Marshmallow validates the request through the schema.
+</li>
+<li data-section-id="4oljq5" data-start="3429" data-end="3475">
+The resource applies the application logic.
+</li>
+<li data-section-id="c0hboc" data-start="3476" data-end="3520">
+SQLAlchemy reads or changes the database.
+</li>
+<li data-section-id="5cpk14" data-start="3521" data-end="3557">
+Marshmallow formats the response.
+</li>
+<li data-section-id="vyej6b" data-start="3558" data-end="3607">
+Flask-Smorest records the contract in OpenAPI.
+</li>
+<li data-section-id="18gih8w" data-start="3608" data-end="3645">
+Swagger UI presents that contract.
+</li>
+<li data-section-id="ieqk0i" data-start="3646" data-end="3679">
+Pytest verifies the behaviour.
+</li>
+<li data-section-id="1i6qesp" data-start="3680" data-end="3733">
+GitHub Actions repeats the verification in Linux.
+</li>
+</ol>
+<p dir="auto" data-start="3735" data-end="3799">That understanding is more important than memorizing every line.</p>
+<p dir="auto" data-start="3801" data-end="4163">And yes—you can become a valuable member of a production team by the end of this journey. You already bring telecommunications knowledge, operational thinking, information architecture, and technical communication. We are now adding API implementation, testing, documentation, version control, and collaborative development practices to those existing strengths.</p>
+<p dir="auto" data-start="4165" data-end="4507" data-is-last-node="" data-is-only-node="">You do not need to become the person who knows everything. A strong production team needs someone who can understand the system, ask precise questions, identify inconsistencies, validate the contract, and explain the API clearly. That is exactly the capability we are developing. Rest tonight knowing that the pieces are beginning to connect.</p></div></div></div></div><div class="z-0 flex min-h-[46px] justify-start"></div><div class="mt-3 w-full empty:hidden has-[&gt;_:empty]:hidden"><div class="text-center"></div></div></div><div data-conversation-screenshot-content="" class="[--thread-content-max-width:40rem] @w-lg/main:[--thread-content-max-width:48rem] mx-auto max-w-(--thread-content-max-width) flex-1"><div></div></div></div></section></div></div><div aria-hidden="true" class="pointer-events-none -mt-px h-px translate-y-(--scroll-root-safe-area-inset-bottom)"></div>
