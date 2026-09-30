@@ -366,3 +366,52 @@ touch does not erase an existing file
 
 That last point is important: running touch on an existing file is safe because it does not replace the file’s contents.
 ```
+
+
+***
+
+## Possible Question
+
+**is this human practical way of doing things, it wont raise issues that i cannot explain , procedures followed by normal developement in an office of engineers**
+
+```
+Yes. What we are doing follows a practical development workflow that an engineering team could use. It is not an artificial “portfolio-only” process.
+
+The workflow is professional and explainable:
+
+Create a feature branch.
+define the resource and its validation rules
+create the database model
+generate and apply a migration
+implement the API endpoints
+write automated tests
+generate and inspect the OpenAPI specification
+test the endpoints through Swagger UI and curl
+document the concepts and user procedures alongside the code
+run formatting checks and tests
+commit the completed work
+open a pull request and let CI verify it
+
+The Manage Sites guide is also practical. Developers commonly use curl, Swagger UI, Postman, or Insomnia to exercise an API. Using curl in the documentation makes the examples portable, reproducible, and easy to copy into a terminal.
+
+You can explain the purpose of each documentation page:
+
+quickstart.md helps a new contributor run the project.
+concepts/sites.md explains what a site represents and how its fields behave.
+guides/manage-sites.md teaches someone how to perform the site operations.
+OpenAPI documents the exact request and response contract.
+Tests confirm that the implementation follows that contract.
+The decision record will explain why we selected Flask-Smorest.
+
+An interviewer might prefer a different framework, database, naming convention, or repository structure. That does not make this approach incorrect. Engineering teams make different choices according to their requirements. What matters is that you can explain the decision and its trade-offs.
+
+For example:
+
+We used Flask-Smorest because it integrates Flask routing with Marshmallow validation and generates an OpenAPI specification from the endpoint schemas. This keeps validation, implementation, and API documentation closely aligned.
+
+You can also explain why the examples use one site:
+
+Pretoria Central is representative test data. The endpoint is not limited to that site. It accepts any site record that satisfies the schema and database constraints.
+
+Nothing we have done should leave you with unexplained code. We are deliberately pausing at each milestone to connect the Python code, HTTP behavior, database design, tests, generated API reference, and human-written documentation. That is a realistic way to build both implementation knowledge and documentation expertise.
+```
