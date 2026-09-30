@@ -99,3 +99,118 @@ Commit, push, confirm CI, and prepare the pull request.
 </li>
 </ol>
 <p dir="auto" data-start="487" data-end="639" data-is-last-node="" data-is-only-node="">We’ll work through it patiently, one document and one decision at a time. Go prepare for your day; everything is safely committed and passing on GitHub</p></div></div></div></div></div></div></section></div>
+
+
+***
+
+# 30 September 2026
+
+## Suggested Document Structure
+```
+docs/
+├── index.md              # What the API is, who it's for, project status
+├── quickstart.md         # Setup → run → first request to /health
+├── concepts/
+│   └── domain-model.md   # Sites, panels, readings, alerts and how they relate
+├── reference/
+│   └── health.md         # The health endpoint, fully documented
+├── development/
+│   └── testing.md        # How to run tests, how CI works
+└── changelog.md          # What changed and when
+```
+
+## Reviewd Structure
+
+```
+<html><head></head><body>
+Item | Recommendation | Reason
+-- | -- | --
+index.md | Keep | Provides orientation and documentation navigation
+quickstart.md | Keep | Gives new developers a direct path to a working request
+concepts/domain-model.md | Delay or narrow | Panels, readings, and alerts have not been implemented
+reference/health.md | Optional | The endpoint is simple and already covered by OpenAPI
+development/testing.md | Keep | Demonstrates testing and continuous-integration documentation
+docs/changelog.md | Move to repository root later | CHANGELOG.md is easier to discover beside the README
+guides/ | Add | We need task-based documentation for managing sites
+decisions/ | Add | Architecture decisions demonstrate technical reasoning
+reference/errors.md | Add | Clients need a consolidated explanation of API errors
+
+</body></html>
+```
+
+## Recommended Structure for now
+
+Recommended Structure for the Current Milestone
+```
+docs/
+├── index.md
+├── quickstart.md
+├── concepts/
+│   └── sites.md
+├── guides/
+│   └── manage-sites.md
+├── reference/
+│   └── errors.md
+├── development/
+│   └── testing.md
+└── decisions/
+    └── 0001-use-flask-smorest.md
+```
+
+Later, at the repository root, we can add:
+```text
+CHANGELOG.md
+```
+
+
+***
+Why sites.md Instead of domain-model.md for Now
+
+A complete domain-model document should eventually describe:
+
+sites
+panels
+power readings
+alerts
+relationships between those resources
+
+At present, only Site exists in the data model. Writing as though the other resources already exist could mislead readers.
+
+For this milestone, concepts/sites.md can explain:
+
+what a telecommunications site represents
+the site fields
+the permitted status values
+how the API identifies a site
+which fields clients can update
+how sites will support later resources
+
+Once panels, readings, and alerts exist, we can expand or replace that topic with:
+
+concepts/domain-model.md
+Why I Would Not Prioritize reference/health.md
+
+The health endpoint only returns:
+
+{
+  "status": "ok"
+}
+
+A full standalone reference topic may repeat information already available in Swagger UI. We can explain /health in the quickstart because it is the safest first request.
+
+If the health endpoint later checks the database, task queue, email service, or other dependencies, it could justify its own operational reference page.
+
+Final Recommendation
+
+Use the strongest parts of both structures:
+```
+orientation through index.md
+onboarding through quickstart.md
+concepts through concepts/sites.md
+procedures through guides/manage-sites.md
+lookup information through reference/errors.md
+contributor support through development/testing.md
+technical reasoning through decisions/
+```
+This structure is lean, accurate to the current implementation, and strong enough to demonstrate information architecture. We will add documents only when they have
+
