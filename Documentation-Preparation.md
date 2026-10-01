@@ -758,3 +758,32 @@ A strong interview explanation would be:
 > I use Git to identify and review documentation changes through `git status`, `git diff`, and `git diff --check`. I use command-line search tools to locate the source of a problem, correct the affected file, and inspect the resulting patch. Before committing, I run the automated tests and review the staged changes. I then push the correction through a feature branch and pull-request workflow so that the change remains traceable.
 
 You can now support that answer with a real example from pull request #1. You did not merely read about the workflow—you used it to find, correct, verify, and deliver actual faults in a repository.
+
+
+
+***
+
+## Second Milestone
+Welcome back, Zamathuli. We’ll begin the next milestone: the solar-panel resource.
+
+This milestone will introduce a one-to-many relationship:
+
+one base station site can have many solar panels
+each solar panel belongs to one site
+
+Before creating the new branch, confirm that your local repository still starts from the latest main:
+
+```
+source .venv/bin/activate
+git branch --show-current
+git status
+git pull --ff-only origin main
+```
+We expect:
+
+```
+current branch: main
+working tree: clean
+local main: synchronized with origin/main
+```
+Share the output before we create feature/solar-panel-resource.
