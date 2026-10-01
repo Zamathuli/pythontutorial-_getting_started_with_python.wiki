@@ -580,3 +580,111 @@ Merge commit — the commit that added the milestone to main
 The easiest starting point is the repository README. Select the documentation overview link under its Documentation heading to navigate through the new docs-as-code content.
 
 ```
+
+***
+
+## These prefixes are command-line options, also called flags. They change how a command behaves.
+```
+1. tail -n 5 app/schemas.py
+tail -n 5 app/schemas.py
+Part	Meaning
+tail	Displays the end of a file
+-n	Specifies the number of lines to display
+5	Displays the last five lines
+app/schemas.py	File to inspect
+```
+We used it to check whether schemas.py ended correctly without displaying the entire file.
+
+This command only reads the file. It does not change it.
+```
+2. perl -0pi -e 's/\n*\z/\n/'
+perl -0pi -e 's/\n*\z/\n/' \
+  app/schemas.py \
+  docs/index.md \
+  docs/guides/manage-sites.md
+
+This command edits the specified files.
+
+Part	Meaning
+perl	Runs the Perl interpreter
+-0	Reads the file as one block because the file does not contain null separators
+-p	Processes the input and writes the result
+-i	Edits the file in place
+-e	Runs the Perl expression supplied on the command line
+
+The expression:
+
+s/\n*\z/\n/
+
+means:
+
+Part	Meaning
+s/.../.../	Substitute one pattern with another
+\n*	Match zero or more newline characters
+\z	Match the absolute end of the file
+\n	Replace the matched ending with one newline
+
+In plain language:
+
+Replace any number of newline characters at the end of the file with exactly one newline.
+
+The backslash at the end of a terminal line:
+
+\
+
+tells the shell that the command continues on the next line. It makes a long command easier to read.
+
+Because -i changes files, we followed it with git diff and tests to verify the result.
+
+3. grep -nE
+grep -nE 'site\.\.|""""Delete' app/resources/sites.py
+Part	Meaning
+grep	Searches text for a pattern
+-n	Displays the line number of each match
+-E	Enables extended regular expressions
+'...'	Protects the search pattern from shell interpretation
+app/resources/sites.py	File to search
+
+The search pattern contains two alternatives:
+
+site\.\.|""""Delete
+Pattern	Meaning
+site\.\.	Find site.. with two literal periods
+`	`
+""""Delete	Find four quotation marks before Delete
+
+The periods require backslashes because a period has a special meaning in a regular expression:
+
+\.
+
+means “match a literal period.”
+
+The command returned no output after the correction, which confirmed that neither typo remained.
+
+This command only searches the file. It does not change it.
+
+4. sed -n '85,135p'
+sed -n '85,135p' docs/guides/manage-sites.md
+Part	Meaning
+sed	Reads and processes text one line at a time
+-n	Suppresses the normal output of every line
+85,135	Selects lines 85 through 135
+p	Prints the selected lines
+docs/guides/manage-sites.md	File to inspect
+
+In plain language:
+
+Display only lines 85 through 135 from manage-sites.md.
+
+We used it to inspect the duplicated section without displaying the complete guide.
+
+Because we did not use -i, this sed command only reads the file.
+
+The Important Distinction
+Command	Purpose	Changes the file
+tail -n 5	Inspect the end of a file	No
+grep -nE	Search for patterns and show line numbers	No
+sed -n '85,135p'	Display a selected range of lines	No
+perl -0pi -e	Apply a text replacement in place	Yes
+```
+The most important flag to recognize here is -i. In commands such as perl and sed, it usually means edit the file in place. Inspect the command carefully before running it.
