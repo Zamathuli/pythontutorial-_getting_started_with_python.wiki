@@ -787,3 +787,23 @@ working tree: clean
 local main: synchronized with origin/main
 ```
 Share the output before we create feature/solar-panel-resource.
+
+
+***
+
+Your repository is on main, synchronized, and clean. The final git pull line appears truncated in the message, but if the terminal prompt returned without an error, the pull completed normally.
+
+Create the new feature branch:
+
+git switch -c feature/solar-panel-resource
+
+Then confirm it:
+
+git branch --show-current
+git status
+
+The expected branch is:
+
+feature/solar-panel-resource
+
+We’ll define the panel resource and its relationship with a site before writing the model.
