@@ -521,3 +521,62 @@ Merge only after everything passes.
 
 Creating the pull request opens the review. It does not merge the feature branch into main. Once the PR page opens, share the link or the status shown under Checks
 ```
+
+## First Major Milestone Completed
+
+Everything is exactly where it should be:
+
+```
+Current branch: main
+Local and remote branches: synchronized
+Working tree: clean
+Pull request #1: merged
+Feature branches: removed
+Merge commit: eb316f0
+Local tests: 12 passed
+GitHub Actions: passed
+```
+### The site resource milestone is officially complete and signed off.
+
+```
+This milestone now demonstrates:
+
+feature-branch development
+SQLAlchemy modelling
+Alembic migrations
+Marshmallow validation
+RESTful CRUD operations
+OpenAPI and Swagger UI
+automated testing
+continuous integration
+docs-as-code
+architecture decision records
+pull-request review and merge workflow
+```
+When we resume development, we’ll begin from the clean main branch and create a new feature branch for the next resource—most likely solar panels.
+
+**where do i see this work in github**
+
+```
+Open the repository’s main page:
+
+https://github.com/ZainfoDevs/solar-site-monitoring-api
+
+Confirm that the branch selector near the upper-left of the file list says main.
+
+You can view the milestone in these locations:
+
+Updated README — project overview, technology stack, structure, and documentation links
+Documentation — Quickstart, concepts, guides, error reference, testing, and ADR
+Site API implementation — CRUD endpoints
+Site model — database model
+Schemas — validation and response structures
+Tests — schema and endpoint tests
+Database migrations — Alembic migration history
+[Pull request #1](https://github.com/ZainfoDevs/solar-site-monitoring-api/pull/1) — complete review and merge history
+[GitHub Actions](https://github.com/ZainfoDevs/solar-site-monitoring-api/actions) — automated test results
+Merge commit — the commit that added the milestone to main
+
+The easiest starting point is the repository README. Select the documentation overview link under its Documentation heading to navigate through the new docs-as-code content.
+
+```
