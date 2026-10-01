@@ -688,3 +688,73 @@ sed -n '85,135p'	Display a selected range of lines	No
 perl -0pi -e	Apply a text replacement in place	Yes
 ```
 The most important flag to recognize here is -i. In commands such as perl and sed, it usually means edit the file in place. Inspect the command carefully before running it.
+
+
+***
+
+That requirement describes exactly the skill you practised today.
+
+For an Information Developer, “find and correct faults using Git commands” usually means working safely in a docs-as-code repository—not that Git automatically repairs the content.
+
+Today you followed this professional troubleshooting sequence:
+
+1. **Detected the problem during review**
+
+   * duplicated documentation
+   * incorrect docstring punctuation
+   * missing final newlines
+   * insufficient spacing between Python classes
+
+2. **Located the faults**
+
+   ```bash
+   grep -nE
+   sed -n
+   tail -n
+   ```
+
+3. **Inspected the changes**
+
+   ```bash
+   git diff
+   git diff --stat
+   git diff --check
+   git diff --cached --check
+   ```
+
+4. **Corrected the affected files**
+
+   * edited content in VS Code
+   * normalized file endings
+   * removed duplicated content
+
+5. **Verified the correction**
+
+   ```bash
+   python -m pytest
+   git diff --check
+   ```
+
+6. **Recorded the correction**
+
+   ```bash
+   git add
+   git commit
+   git push
+   ```
+
+7. **Used the review workflow**
+
+   * opened a pull request
+   * checked GitHub Actions
+   * reviewed the changed files
+   * merged into `main`
+   * deleted the completed feature branch
+
+Git supported fault detection, comparison, traceability, review, and controlled delivery. Unix tools such as `grep`, `sed`, and `tail` helped us locate and inspect the content.
+
+A strong interview explanation would be:
+
+> I use Git to identify and review documentation changes through `git status`, `git diff`, and `git diff --check`. I use command-line search tools to locate the source of a problem, correct the affected file, and inspect the resulting patch. Before committing, I run the automated tests and review the staged changes. I then push the correction through a feature branch and pull-request workflow so that the change remains traceable.
+
+You can now support that answer with a real example from pull request #1. You did not merely read about the workflow—you used it to find, correct, verify, and deliver actual faults in a repository.
