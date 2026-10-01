@@ -415,3 +415,60 @@ Pretoria Central is representative test data. The endpoint is not limited to tha
 
 Nothing we have done should leave you with unexplained code. We are deliberately pausing at each milestone to connect the Python code, HTTP behavior, database design, tests, generated API reference, and human-written documentation. That is a realistic way to build both implementation knowledge and documentation expertise.
 ```
+
+
+***
+
+## 01 October 2026
+
+```
+Replace the existing tree and the paragraph beneath it with:
+
+```text
+solar-site-monitoring-api/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── app/
+│   ├── resources/
+│   │   ├── __init__.py
+│   │   ├── health.py
+│   │   └── sites.py
+│   ├── __init__.py
+│   ├── extensions.py
+│   ├── models.py
+│   └── schemas.py
+├── docs/
+│   ├── concepts/
+│   │   └── sites.md
+│   ├── decisions/
+│   │   └── 0001-use-flask-smorest.md
+│   ├── development/
+│   │   └── testing.md
+│   ├── guides/
+│   │   └── manage-sites.md
+│   ├── reference/
+│   │   └── errors.md
+│   ├── index.md
+│   └── quickstart.md
+├── migrations/
+│   ├── versions/
+│   │   └── be46c1c6dc81_create_sites_table.py
+│   ├── README
+│   ├── alembic.ini
+│   ├── env.py
+│   └── script.py.mako
+├── tests/
+│   ├── conftest.py
+│   ├── test_health.py
+│   ├── test_site_schemas.py
+│   └── test_sites.py
+├── .gitignore
+├── LICENSE
+├── README.md
+├── requirements-dev.txt
+└── requirements.txt
+
+The application factory in app/__init__.py configures the API and registers its resources. The app directory contains the database model, schemas, extensions, and endpoint implementations. The tests directory contains the automated test suite, while docs contains the project documentation. Alembic stores the database migration history in migrations.
+
+```
