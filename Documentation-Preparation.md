@@ -472,3 +472,52 @@ solar-site-monitoring-api/
 The application factory in app/__init__.py configures the API and registers its resources. The app directory contains the database model, schemas, extensions, and endpoint implementations. The tests directory contains the automated test suite, while docs contains the project documentation. Alembic stores the database migration history in migrations.
 
 ```
+
+
+***
+
+```
+Select:
+
+Base branch: main
+Compare branch: feature/site-resource
+
+It should appear as:
+
+base: main ← compare: feature/site-resource
+
+This means: propose merging the completed work from feature/site-resource into main.
+
+Do not reverse the branches, because that would compare main against the feature branch in the wrong direction.
+
+must i create a pull request after selecting main, compare feature
+
+Yes. After confirming:
+
+base: main ← compare: feature/site-resource
+
+select Create pull request.
+
+Before selecting it, confirm that:
+
+the title contains Add site resource, CRUD endpoints, and API documentation
+the description contains the summary we prepared
+GitHub says the branches can be merged
+the direction is feature/site-resource into main
+
+Creating the pull request does not merge the code immediately. It opens the proposed change for review and automated checks. We will inspect the pull request before merging it.
+
+i have added the title, and the summary, can i click the pull request green button, i also noticed the merge button in the top right corner 
+
+Yes, click the green Create pull request button now.
+
+Do not click Merge yet. The correct order is:
+
+Create the pull request.
+Let GitHub Actions run on the pull request.
+Review the PR’s Files changed and checks.
+Confirm there are no conflicts or unexpected changes.
+Merge only after everything passes.
+
+Creating the pull request opens the review. It does not merge the feature branch into main. Once the PR page opens, share the link or the status shown under Checks
+```
