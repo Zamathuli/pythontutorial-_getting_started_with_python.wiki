@@ -553,4 +553,308 @@ In this project:
 That is why we tested the endpoint before editing the guide. We used the API itself as evidence instead of choosing the wording based only on preference.
 
 
+***
+Good. The key distinction is:
+
+> HTTP standards define the meaning of the status code, while the API defines the structure and wording of its response body.
+
+Our responsibility is to ensure that the implementation, tests, OpenAPI specification, and written documentation describe the same behaviour.
+
+Now inspect the `500` section:
+
+```bash
+grep -n -A 25 -B 5 \
+  "500 Internal Server Error" \
+  docs/reference/errors.md
+```
+
+Share the output, and we’ll compare that example with the API’s actual response.
+
+***
+
+This output shows only the summary-table entry. It does not include the inaccurate JSON example, which means the section probably uses a different heading.
+
+Search for every reference to `500`, `Internal Server Error`, and the claimed message:
+
+```bash
+grep -nE \
+  '500|Internal Server Error|unexpected error|unexpected problem' \
+  docs/reference/errors.md
+```
+
+Then display the section around any earlier matching line. For example, if the output identifies line 120, we will inspect that area with:
+
+```bash
+sed -n '110,145p' docs/reference/errors.md
+```
+
+Run the first command and share its output before choosing the exact `sed` range.
+
+
+
+***
+
+
+zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api %  source /Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/bin/activate
+(.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % python - <<'PY'
+from app import create_app
+
+app = create_app(
+    {
+        "TESTING": False,
+        "PROPAGATE_EXCEPTIONS": False,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+    }
+)
+
+@app.get("/diagnostic-error")
+def diagnostic_error():
+    raise RuntimeError("Diagnostic failure")
+
+client = app.test_client()
+response = client.get("/diagnostic-error")
+
+print("Status code:", response.status_code)
+print("Content type:", response.content_type)
+print("Response body:", response.get_json(silent=True))
+PY
+[2026-10-01 15:32:14,220] ERROR in app: Exception on /diagnostic-error [GET]
+Traceback (most recent call last):
+  File "/Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/lib/python3.14/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "/Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/lib/python3.14/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "/Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/lib/python3.14/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "/Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/lib/python3.14/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "<stdin>", line 13, in diagnostic_error
+RuntimeError: Diagnostic failure
+Status code: 500
+Content type: application/json
+Response body: {'code': 500, 'status': 'Internal Server Error'}
+(.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
+
+The diagnostic confirms the second review finding:
+
+{
+  "code": 500,
+  "status": "Internal Server Error"
+}
+
+The logged stack trace is normal—it shows the simulated failure. Flask-Smorest converted that failure into a JSON response, but no application error handler added the documented message.
+
+For this cleanup, we should make the documentation truthful by removing the invented field. We can consider a standardized error handler later as a separate design decision.
+
+Run:
+
+perl -0pi -e 's/"status": "Internal Server Error",\n  "message": "An unexpected error occurred\."/"status": "Internal Server Error"/' \
+  docs/reference/errors.md
+
+Then verify the updated section:
+
+sed -n '120,140p' docs/reference/errors.md
+
+The JSON example should now contain only code and status, matching the response we just observed.
+
+zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api %  source /Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/bin/activate
+(.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % perl -0pi -e 's/"status": "Internal Server Error",\n  "message": "An unexpected error occurred\."/"status": "Internal Server Error"/' \
+  docs/reference/errors.md
+(.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % sed -n '120,140p' docs/reference/errors.md
+
+## Default Error Response
+
+Swagger UI displays a **Default error response** for each operation. This entry describes the general error structure used when an operation returns an error that is not documented with a specific status code.
+
+default is not an HTTP status code. It acts as a fallback in the OpenAPI specification.
+
+The API documents the expected 404, 409, and 422 responses separately where they apply. An unexpected error may use the default response structure:
+
+
+json
+{
+  "code": 500,
+  "status": "Internal Server Error"
+}
+
+
+Clients should use the numeric value in code and the HTTP response status to determine how to handle the failure.
+
+## Error Summary
+
+| Status | Meaning | Applies to |
+(.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
+
+
+The 500 example now matches the response produced by the running application.
+
+We have corrected two credibility issues using observed behaviour:
+
+422 now uses the status text the API returns.
+500 no longer promises a message field that the API does not provide.
+
+Before moving to the README, confirm that these edits introduced no whitespace problems:
+
+git diff --check
+
+Then display the current README so we can identify outdated and duplicated information:
+
+sed -n '1,240p' README.md
+
+Share the output. We’ll revise the README as a concise project landing page and let the docs/ directory carry the detailed setup instructions.
+
+
+***
+```
+grep -n "^## " README.md
+sed -n '95,175p' README.md
+```
+
+The replacement is now complete and structurally correct:
+
+* The duplicate setup sections are gone.
+* `flask db upgrade` is included.
+* The README directs readers to the detailed Quickstart and testing guide.
+* All code fences are properly closed.
+* The following sections render separately again.
+
+## Update the Roadmap
+
+The roadmap still presents completed capabilities as future work. Remove:
+
+* mobile network base station site management
+* request validation
+* SQLAlchemy database models
+* database migrations
+
+Replace the complete **Planned Development** section with:
+
+```markdown
+## Planned Development
+
+The project roadmap includes:
+
+* solar-panel records linked to base station sites
+* power-reading collection
+* operational alerts
+* JWT authentication and authorization
+* additional test coverage as the API expands
+* Docker support
+* background tasks and email notifications
+* deployment configuration
+
+Each capability will be implemented, tested, and documented as the API develops.
+
+***
+```
+
+This wording separates delivered functionality from planned work while reinforcing the project’s code-test-document workflow.
+
+Save the README, then run:
+
+```bash
+git diff --check
+git diff -- README.md docs/guides/manage-sites.md docs/reference/errors.md
+```
+
+Review the diff carefully and share it here. We want to confirm that this cleanup changed only the intended documentation.
+
+`git diff --check` returned no output, so the edited files contain no whitespace errors.
+
+The visible diff confirms that the opening and functionality sections changed as intended. The terminal displayed only the first part of the diff, so inspect the remaining changes with:
+
+```bash
+git diff -- \
+  README.md \
+  docs/guides/manage-sites.md \
+  docs/reference/errors.md \
+  | sed -n '45,240p'
+```
+
+This continues from the later part of the same diff and lets us confirm:
+
+* the detailed README setup sections were replaced cleanly;
+* the roadmap contains only future work;
+* only the intended `422` terminology changed;
+* the unsupported `500` message was removed.
+
+Share that output before we move from documentation cleanup to the code and test improvements.
+
+***
+
+The diff is clean and accurate. The documentation now matches the current API:
+
+* `422` examples use the status text returned by the application.
+* The `500` example contains only fields the application returns.
+* The README reflects the completed site milestone.
+* The local setup includes the required database migration.
+* Detailed procedures remain in the docs instead of being duplicated.
+* The roadmap contains only future capabilities.
+
+This forms a coherent documentation-only change, so we should preserve it as its own commit before changing application code.
+
+## Stage the Documentation Cleanup
+
+Run:
+
+```bash
+git add \
+  README.md \
+  docs/guides/manage-sites.md \
+  docs/reference/errors.md
+```
+
+Then verify the staged content:
+
+```bash
+git diff --cached --check
+git diff --cached --stat
+git status
+```
+
+Share the output before committing. This keeps the Git history clear: one commit will document the accuracy cleanup, while later commits will cover validation, timestamps, configuration, and tests.
+
+
+***
+
+Everything is ready:
+
+* Three intended documentation files are staged.
+* `git diff --cached --check` found no whitespace errors.
+* The larger deletion count is expected because we removed duplicated README procedures.
+* No application code is included in this commit.
+
+Commit the documentation cleanup:
+
+```bash
+git commit -m "Align documentation with current API behavior"
+```
+
+Share the output, and then we’ll begin the `site_code` validation improvement with a failing test first. That will demonstrate a practical test-driven workflow: describe the required behaviour in a test, observe the failure, and then implement the fix.
+
+
+***
+
+The documentation cleanup is now safely recorded in commit `d7e90b3`.
+
+Next we’ll strengthen `site_code`. The intended rule will be:
+
+* trim surrounding whitespace;
+* convert letters to uppercase;
+* allow only uppercase letters, numbers, and hyphens;
+* reject blank values and other characters;
+* preserve uniqueness after normalization.
+
+Before writing a test, inspect the current site endpoint tests:
+
+```bash
+sed -n '1,260p' tests/test_sites.py
+```
+
+Share the output. We’ll add the first test in the correct location and discuss exactly what behaviour it expresses before running it.
+
+
+***
+
 
