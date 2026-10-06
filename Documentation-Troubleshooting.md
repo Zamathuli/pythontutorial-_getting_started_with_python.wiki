@@ -1,4 +1,4 @@
-### beforre we continue let's review this feedback on our progress: Docs that don't match the API's behaviour, For a documentation portfolio, these matter most, because a reviewer who tries your examples will notice.
+### Before we continue, let's review this feedback on our progress: Docs that don't match the API's behavior. For a documentation portfolio, these matter most, because a reviewer who tries your examples will notice.
 
 1. **The 422 status text is wrong.** Your errors page and guide say `"Unprocessable Content"`, but the API actually returns `"status": "Unprocessable Entity"`. Both names are valid for 422 (the newer HTTP spec renamed it), but the example must match what the API sends.
 2. **The 500 example shows a field that doesn't exist.** The errors page shows `"message": "An unexpected error occurred."`, but a real 500 returns only `{"code": 500, "status": "Internal Server Error"}`. Either remove `message` from the example or add an error handler that includes it.
@@ -23,6 +23,7 @@
                value = value.replace(tzinfo=timezone.utc)
            return value
    ```
+
    Use `UTCDateTime` for `created_at` and `updated_at`, then update your doc examples to show the `+00:00` offset.
 5. **`site_code` accepts blank and inconsistent values.** I created a site with `site_code: "  "` (just spaces), and `"pta-cbd-001"` was accepted as a separate site from `"PTA-CBD-001"`. Adding `validate.Regexp(r"^[A-Z0-9-]+$")` and trimming or uppercasing the value would protect uniqueness. Document the format rule on your concepts page too.
 6. **Test gaps.** Your testing page lists "required site fields" in the test scope, but no test sends a request with a missing field. There are also no tests for PATCH or DELETE on a missing site, or for PATCH with invalid data. These are quick to add and make the scope list accurate.
@@ -41,7 +42,10 @@ Fix items 1 to 3 first, since they're quick and affect credibility. Then handle 
 
 ***
 
+
 <html><head></head><body><p>This is strong, mostly accurate feedback. I checked it against the merged repository. We should pause the solar-panel resource and harden the site milestone first.</p><h2>Assessment</h2>
+
+
 Item | Verdict | Recommended response
 -- | -- | --
 422 status text | Partly correct | Do not simply replace it without addressing Python-version differences
@@ -205,6 +209,7 @@ Once you share the branch-switching output, we’ll begin with the documentation
 
 ***
 
+```
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % git status
 git switch main
 git branch -d feature/solar-panel-resource
@@ -223,7 +228,7 @@ Switched to a new branch 'fix/site-api-consistency'
 On branch fix/site-api-consistency
 nothing to commit, working tree clean
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
-
+```
 
 ***
 
@@ -277,6 +282,8 @@ This deliberately submits an invalid latitude. It uses an in-memory test databas
 Share the output here. We’ll use the evidence to decide whether the documentation needs correction or whether the wording depends on the Python version.
 
 ***
+
+```
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % python - <<'PY'
 from app import create_app
 from app.extensions import db
@@ -309,7 +316,7 @@ PY
 Status code: 422
 Response body: {'code': 422, 'errors': {'json': {'latitude': ['Must be greater than or equal to -90 and less than or equal to 90.']}}, 'status': 'Unprocessable Entity'}
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
-
+````
 
 ***
 
@@ -349,6 +356,7 @@ This read-only command will show every file and line containing the incorrect wo
 
 ***
 
+```
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % grep -Rni \
   --exclude-dir=.venv \
   --exclude-dir=.git \
@@ -361,9 +369,11 @@ This read-only command will show every file and line containing the incorrect wo
 ./docs/reference/errors.md:108:  "status": "Unprocessable Content",
 ./docs/reference/errors.md:145:| `422 Unprocessable Content` | The submitted request data failed validation | Create and update operations |
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
+```
 
 ***
 
+```
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % perl -pi -e 's/Unprocessable Content/Unprocessable Entity/g' \
   docs/guides/manage-sites.md \
   docs/reference/errors.md
@@ -371,7 +381,7 @@ This read-only command will show every file and line containing the incorrect wo
   docs/guides/manage-sites.md \
   docs/reference/errors.md
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
-
+```
 
 ***
 
@@ -406,11 +416,17 @@ This is exactly why we verify small automated replacements: the command correcte
 
 ***
 
+```
 zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api %  source /Users/zamathuli/Documents/GitHub/solar-site-monitoring-api/.venv/bin/activate
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % perl -pi -e 's/a`422/a `422/' \
   docs/guides/manage-sites.md
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % sed -n '160,175p' docs/guides/manage-sites.md
+```
+
+```
 sed -n '70,115p' docs/reference/errors.md
+```
+
 You can update the following fields:
 
 - `name`
@@ -426,6 +442,7 @@ If the site does not exist, the API returns a `404 Not Found` response. If a sup
 
 > **Caution:** Deleting a site permanently removes its record from the current database.
 
+```
 Send a `DELETE` request with the site’s generated `id`:
   "status": "Conflict",
   "message": "A site with this site code already exists."
@@ -474,7 +491,7 @@ The API returns a response similar to:
     }
   }
 (.venv) zamathuli@FE-47-69-6E-B8-E8 solar-site-monitoring-api % 
-
+```
 
 ***
 The `422` documentation now matches the API response, and the spacing is correct.
@@ -495,12 +512,14 @@ This read-only command displays the heading together with the surrounding explan
 
 
 ***
-before we continue who defines the http response, are standards, where by you cannot come up with your own
+
+## Before we continue, who defines the HTTP response? Are there standards whereby you cannot come up with your own
 
 Yes—HTTP response status codes follow established standards. We should not invent our own status codes or change their meaning.
 
 The Internet Engineering Task Force (IETF) publishes the HTTP standards. These standards define codes such as:
 
+```
 |  Code | Standard meaning                                                       |
 | ----: | ---------------------------------------------------------------------- |
 | `200` | Successful request                                                     |
@@ -510,6 +529,7 @@ The Internet Engineering Task Force (IETF) publishes the HTTP standards. These s
 | `409` | Request conflicts with the current resource state                      |
 | `422` | Request syntax is valid, but the submitted content cannot be processed |
 | `500` | Unexpected server-side failure                                         |
+```
 
 There are three separate parts to understand:
 
